@@ -2,10 +2,33 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Rascunho: tirar a linha abaixo quando SITE.rascunho virar false -->
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Planos do Site Débora Coura</title>
+<title>Espaço Débora Coura · Cabeleireira em Belo Horizonte</title>
+<meta name="description" content="Corte, mechas, coloração, lisoterapia e terapia capilar com a Débora Coura, no Espaço Débora Coura em Belo Horizonte. Agende pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Espaço Débora Coura · Cabelos · Educação · Transformação">
+<meta property="og:description" content="Não é apenas cuidar de cabelos. É cuidar de pessoas. Agende pelo WhatsApp.">
+<meta property="og:image" content="fotos/compartilhar.jpg">
+<meta name="theme-color" content="#7a1a2c">
+<link rel="icon" href="fotos/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Figtree:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "Espaço Débora Coura",
+  "image": "fotos/capa.jpg",
+  "telephone": "+55 31 98252-8888",
+  "address": { "@type": "PostalAddress", "streetAddress": "Rua Pinhal, 91 - Piratininga", "postalCode": "31573-080", "addressLocality": "Belo Horizonte", "addressRegion": "MG", "addressCountry": "BR" },
+  "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "19:00" }],
+  "sameAs": ["https://www.instagram.com/deboracoura_/", "https://www.instagram.com/espaco_deboracoura/"]
+}
+</script>
 <style>
 /* Layout: uma coluna estreita como no celular. Mesmo visual nos 3 planos; muda só o que cada plano inclui. */
 :root {
@@ -31,25 +54,13 @@
   --bar-bg: #2b1a1e; --bar-ink: #f3ecef; color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
 .wrap { max-width: 560px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; margin: 0; line-height: 1.12; }
 p { margin: 0; }
 .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-/* faixa do plano (some quando ela clica em "ver como cliente") */
-.plan-bar { background: var(--bar-bg); color: var(--bar-ink); font-size: 14px; }
-.plan-bar .wrap { padding-block: 12px; display: grid; gap: 8px; }
-.plan-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.plan-name { font-family: var(--display); font-size: 20px; }
-.plan-name small { font-family: var(--body); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-right: 6px; }
-.plan-bar button { font: inherit; font-size: 12px; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
-.plan-bar details summary { cursor: pointer; font-weight: 600; font-size: 13px; }
-.plan-bar ul { margin: 8px 0 2px; padding-left: 18px; display: grid; gap: 3px; font-size: 14px; }
-.plan-bar li.no { opacity: .55; text-decoration: line-through; }
-.plan-bar .note { font-size: 12px; opacity: .75; }
-body.clean .plan-bar .plan-detail { display: none; }
 
 .mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 4px; padding: 0 5px; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 body.clean .mark { background: transparent; color: inherit; padding: 0; font-weight: inherit; }
@@ -153,62 +164,199 @@ footer { padding-block: 28px 90px; text-align: center; color: var(--muted); font
 .float { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--wa); color: #fff; border-radius: 999px; padding: 12px 16px; display: flex; gap: 8px; align-items: center; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.22); z-index: 5; }
 .float svg { width: 20px; height: 20px; }
 @media (prefers-reduced-motion: no-preference) { .btn, .float { transition: transform .15s ease; } .btn:active, .float:active { transform: scale(.97); } }
-</style>
-<style>
-.cmp-hero { padding-block: 36px 8px; display: grid; gap: 12px; }
-.cmp-hero h1 { font-size: clamp(30px, 8vw, 40px); }
-.cmp-hero p { color: var(--muted); max-width: 40ch; }
-.plans { display: grid; gap: 18px; padding-block: 24px 40px; }
-@media (min-width: 900px) { .wrap.wide { max-width: 1040px; } .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
-.plan { background: var(--surface); border: 1px solid var(--line); padding: 22px 20px; display: grid; gap: 14px; position: relative; }
-.plan.top { border: 2px solid var(--berry); }
-.badge { position: absolute; top: -12px; left: 20px; background: var(--berry); color: var(--berry-ink); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
-.plan h2 { font-size: 28px; }
-.plan .tag { color: var(--muted); font-size: 15px; }
-.plan .val { font-family: var(--display); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.plan .val small { font-family: var(--body); font-size: 12px; font-weight: 500; color: var(--muted); display: block; letter-spacing: .08em; text-transform: uppercase; }
-.feat { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 15px; }
-.feat li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: start; }
-.feat li::before { content: "✓"; color: var(--wa); font-weight: 700; }
-.feat li.no { color: var(--muted); opacity: .6; }
-.feat li.no::before { content: "–"; color: var(--muted); }
-.plan .btn { justify-self: start; }
-.mini { display: block; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-.mini img { width: 100%; height: auto; display: block; max-width: 100%; }
-.cmp-foot { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
-</style>
 
+body { margin: 0; }
+/* rascunho: faixa e marcações em amarelo do que ainda falta */
+.draft-bar { background: var(--mark-bg); color: var(--mark-ink); font-size: 13px; padding-block: 8px; }
+body:not(.draft) .draft-bar { display: none; }
+body:not(.draft) .mark { background: transparent; color: inherit; padding: 0; font-weight: inherit; }
+body:not(.draft) .ph span { display: none; }
+.info dd a { color: inherit; }
+.ig-list { display: grid; gap: 2px; }
+.espaco { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.espaco figure, .marcas figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
+.espaco img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; max-width: 100%; }
+.espaco figure:first-child { grid-column: 1 / -1; }
+.espaco figure:first-child img { aspect-ratio: 4 / 3; }
+.espaco figcaption, .marcas figcaption { font-size: 13px; color: var(--muted); }
+.marcas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.marcas img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; max-width: 100%; }
+.sec-intro { color: var(--muted); max-width: 46ch; }
+.ig-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="draft-bar"><div class="wrap">Rascunho: o que está em amarelo ainda vai ser trocado (valores, texto sobre você e fotos dos trabalhos).</div></div>
 <main>
-  <div class="wrap wide">
-    <header class="cmp-hero">
-      <img class="logo" src="fotos/logo.jpg" alt="Logo Débora Coura">
-      <p class="eyebrow">Espaço Débora Coura · Site</p>
-      <h1>Escolha o plano do seu site</h1>
-      <p>Toque em "Ver prévia" pra ver como cada um fica no celular. Já usei suas fotos e seus serviços do Instagram. Os valores dos serviços ainda são exemplos.</p>
-    </header>
-    <div class="plans" id="plans"></div>
-    <p class="cmp-foot">Pagamento único pelo site pronto. Prévias feitas por Juan.</p>
+<div class="wrap">
+  <header class="hero">
+    <img class="logo" src="fotos/logo.jpg" alt="Logo Espaço Débora Coura" width="78" height="78">
+    <p class="eyebrow" id="salon-name"></p>
+    <h1>Não é apenas cuidar de cabelos. É <em>cuidar de pessoas</em>.</h1>
+    <p class="lead">Corte, mechas, cor, lisoterapia e terapia capilar, com um olhar que começa pela saúde dos seus fios.</p>
+    <div class="ctas"><a class="btn btn-main" href="#servicos">Ver serviços e valores</a></div>
+    <div class="ph hero-photo" style="--g: linear-gradient(170deg, #3e2531 0%, #8a4a5f 45%, #d8b08c 100%)"><img src="fotos/capa.jpg" alt="Débora Coura com tesoura e pente" width="854" height="1280"></div>
+  </header>
+</div>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Serviços</p><h2>Escolha o seu momento</h2></div>
+    <div class="services" id="services"></div>
   </div>
+</section>
+
+<section id="espaco">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">O Espaço</p><h2>Um lugar pensado pra você relaxar</h2>
+      <p class="sec-intro">Lavatórios em frente ao jardim vertical, bancadas com espelhos iluminados e uma sala reservada pra tratamentos.</p></div>
+    <div class="espaco" id="espaco-fotos"></div>
+  </div>
+</section>
+
+<section id="produtos">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Produtos</p><h2>Marcas profissionais em cada atendimento</h2>
+      <p class="sec-intro">Trabalho com linhas como Mofashi, Itallian, Trivitt, Sebastian e Senscience, escolhidas pro que o seu cabelo precisa.</p></div>
+    <div class="marcas" id="produtos-fotos"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Do Instagram</p><h2>Alguns dos meus trabalhos</h2></div>
+    <div class="gal" id="gal"></div>
+    <div class="ig-cta" id="ig-cta"></div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div class="ph" style="--g: linear-gradient(160deg, #5c2f42, #c08f8f)"><img src="fotos/debora.jpg" alt="Débora Coura" width="600" height="600"></div>
+    <div class="sec-head" style="margin:0">
+      <p class="eyebrow">Prazer</p>
+      <h2>Sou a Débora</h2>
+    </div>
+    <!-- TEXTO SOBRE ELA: provisório até a Débora mandar o dela (texto ou áudio, previsto 24/11) -->
+    <p><span class="mark">Sou cabeleireira e professora. Antes da estética, olho pra saúde do fio e do couro cabeludo, porque cabelo bonito começa por aí. Além de atender no Espaço, dou cursos pra outros profissionais. Aqui você conversa comigo antes, entende o que vai ser feito e sai sabendo cuidar do resultado em casa.</span></p>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap info">
+    <div class="sec-head" style="margin:0">
+      <p class="eyebrow">Onde e quando</p>
+      <h2>Venha me visitar</h2>
+    </div>
+    <dl>
+      <dt>Endereço</dt><dd id="end-text"></dd>
+      <dt>Horários</dt><dd id="hor-text"></dd>
+      <dt>WhatsApp</dt><dd id="wa-text"></dd>
+      <dt>Instagram</dt><dd id="ig-text" class="ig-list"></dd>
+    </dl>
+    <div class="ctas"><a class="btn btn-main" id="cta-final" target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span id="footer-name"></span> · site feito por Juan</div></footer>
 </main>
+<a class="float" id="float-wa" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"></a>
+
 <script>
-/* ===== Troque aqui ===== */
-// Preços: confirmar antes de mandar. Deixe "" pra esconder o valor.
-const PLANOS = [
-  { nome: "Essencial", letra: "E", valor: "400", frase: "O básico bem feito: seus serviços, valores e WhatsApp.", url: "plano-essencial.html", mini: "fotos/mini-essencial.jpg" },
-  { nome: "Completo",  letra: "C", valor: "750", frase: "Vitrine com fotos, do jeito do site que você gostou.", url: "plano-completo.html", mini: "fotos/mini-completo.jpg", destaque: "Mais escolhido" },
-  { nome: "Premium",   letra: "P", valor: "1.200", frase: "Tudo do Completo, mais combos, resultados, depoimentos e seus cursos.", url: "plano-premium.html", mini: "fotos/mini-premium.jpg" }
+/* ===================== DADOS DO SITE: troque aqui ===================== */
+const SITE = {
+  rascunho: true // false quando tudo estiver preenchido: some a faixa e o amarelo
+};
+const SALAO = {
+  nome: "Espaço Débora Coura",
+  dona: "Débora",
+  whatsapp: "5531982528888",        // só números, com 55 + DDD
+  whatsappTexto: "(31) 98252-8888",
+  endereco: "Rua Pinhal, 91 · Piratininga · Belo Horizonte, MG · CEP 31573-080",
+  enderecoMapa: "R. Pinhal, 91 - Piratininga, Belo Horizonte - MG, 31573-080", // usado no link do Google Maps
+  horarios: "Terça a sábado, das 9h às 19h",
+  instagrams: [
+    { arroba: "@deboracoura_", rotulo: "Débora" },
+    { arroba: "@espaco_deboracoura", rotulo: "Espaço" }
+  ]
+};
+// preco: só o número, ex.: "120". Vazio = ainda falta (aparece em amarelo no rascunho; "Sob consulta" fora dele).
+// aPartir: true mostra "A partir de". foto: arquivo em fotos/ ("" = provisória).
+// PREÇOS: a Débora manda até 26/11. FOTOS: terapia já é do salão; as outras são do Instagram até chegarem as dos trabalhos.
+const SERVICOS = [
+  { nome: "Corte feminino", frase: "Do longo texturizado ao curto moderno, pensado pro seu rosto e pra sua rotina.", preco: "", aPartir: false, foto: "fotos/corte.jpg", g: "linear-gradient(160deg, #2e2a2c, #5d4b52 60%, #9c8590)" },
+  { nome: "Mechas e loiro", frase: "O loiro dos sonhos com tom, iluminação e dimensão, sem abrir mão da saúde do fio.", preco: "", aPartir: true, foto: "fotos/mechas.jpg", g: "linear-gradient(160deg, #6d4b2f, #c9a06c 60%, #f0dcb4)" },
+  { nome: "Coloração e efeito gloss", frase: "Cor renovada e brilho espelhado, com raiz camuflada e zero danos.", preco: "", aPartir: true, foto: "fotos/coloracao.jpg", g: "linear-gradient(160deg, #3b1f2b, #7a2f45 55%, #b8566b)" },
+  { nome: "Lisoterapia", frase: "Trata e alinha os fios, com mais movimento, leveza e brilho.", preco: "", aPartir: true, foto: "fotos/lisoterapia.jpg", g: "linear-gradient(160deg, #23343a, #4f7270 60%, #a7c3b8)" },
+  { nome: "Terapia capilar com ozônio", frase: "Cuida do couro cabeludo e devolve força e vitalidade aos fios.", preco: "", aPartir: false, foto: "fotos/terapia.jpg", g: "linear-gradient(160deg, #23343a, #4f7270 60%, #a7c3b8)" }
 ];
-const RECURSOS = [["Site de uma página, feito pro celular", "ECP"], ["Foto de capa", "ECP"], ["Lista de serviços com valores", "ECP"], ["Botão de agendar pelo WhatsApp", "ECP"], ["Endereço, horários e Instagram", "ECP"], ["Foto em cada serviço", "CP"], ["WhatsApp com mensagem pronta em cada serviço", "CP"], ["Seção sobre você, com sua foto", "CP"], ["Galeria de trabalhos do Instagram", "CP"], ["Serviços separados por categoria", "P"], ["Combos de serviços", "P"], ["Antes e depois e depoimentos", "P"], ["Vídeo de transformação", "P"], ["Seção dos seus cursos para profissionais", "P"], ["Perguntas frequentes e botão Como chegar", "P"]];
-/* ===== fim ===== */
+// Galeria (6 fotos). link: post ou perfil do Instagram.
+const GALERIA = [
+  { foto: "fotos/galeria1.jpg", alt: "Loiro longo com ondas" },
+  { foto: "fotos/galeria2.jpg", alt: "Loiro médio ondulado" },
+  { foto: "fotos/galeria3.jpg", alt: "Cabelo acobreado com ondas" },
+  { foto: "fotos/galeria4.jpg", alt: "Penteado com ondas e trança" },
+  { foto: "fotos/galeria5.jpg", alt: "Coque cacheado" },
+  { foto: "fotos/galeria6.jpg", alt: "Corte curto cacheado" }
+];
+// Fotos do salão e dos produtos (enviadas pela Débora em 24/11). A primeira do ESPACO aparece grande.
+const ESPACO = [
+  { foto: "fotos/espaco1.jpg", alt: "Visão geral do salão", legenda: "Recepção e salão" },
+  { foto: "fotos/espaco2.jpg", alt: "Bancada com espelho redondo iluminado", legenda: "Bancada de atendimento" },
+  { foto: "fotos/espaco3.jpg", alt: "Lavatórios em frente ao jardim vertical", legenda: "Lavatórios" },
+  { foto: "fotos/espaco4.jpg", alt: "Área de manicure com parede de esmaltes", legenda: "Manicure" },
+  { foto: "fotos/espaco5.jpg", alt: "Sala reservada com maca", legenda: "Sala de tratamentos" }
+];
+const PRODUTOS = [
+  { foto: "fotos/produto1.jpg", alt: "Linha Mofashi Supreme Repair", legenda: "Mofashi" },
+  { foto: "fotos/produto2.jpg", alt: "Itallian Extreme Liss 1, 2 e 3", legenda: "Itallian" },
+  { foto: "fotos/produto3.jpg", alt: "Shampoo e máscara Sebastian", legenda: "Sebastian" },
+  { foto: "fotos/produto4.jpg", alt: "Finalizadores Trivitt", legenda: "Trivitt" },
+  { foto: "fotos/produto5.jpg", alt: "Mofashi Acid Ilusion e Gel Selante", legenda: "Mofashi" },
+  { foto: "fotos/produto6.jpg", alt: "Máscara Senscience Inner Restore", legenda: "Senscience" }
+];
+/* ========================== fim dos dados ========================== */
+
+const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-document.getElementById("plans").innerHTML = PLANOS.map(p => `
-  <article class="plan${p.destaque ? " top" : ""}">
-    ${p.destaque ? `<span class="badge">${esc(p.destaque)}</span>` : ""}
-    <h2>${esc(p.nome)}</h2>
-    <p class="tag">${esc(p.frase)}</p>
-    ${p.mini ? `<a class="mini" href="${esc(p.url)}"><img src="${esc(p.mini)}" alt="Como fica o plano ${esc(p.nome)} no celular" loading="lazy"></a>` : ""}
-    ${p.valor ? `<p class="val"><small>Investimento único</small>R$ ${esc(p.valor)}</p>` : ""}
-    <ul class="feat">${RECURSOS.map(([t, em]) => `<li class="${em.includes(p.letra) ? "" : "no"}">${esc(t)}</li>`).join("")}</ul>
-    <a class="btn ${p.destaque ? "btn-main" : "btn-ghost"}" href="${esc(p.url)}">Ver prévia do ${esc(p.nome)}</a>
-  </article>`).join("");
+const $ = id => document.getElementById(id);
+const igUrl = a => `https://www.instagram.com/${a.replace("@", "")}/`;
+const waLink = msg => `https://wa.me/${SALAO.whatsapp}?text=${encodeURIComponent(msg)}`;
+const msgServico = nome => `Oi, ${SALAO.dona}! Vi seu site e quero saber mais sobre ${nome}. Tem horário disponível?`;
+const msgGeral = `Oi, ${SALAO.dona}! Vi seu site e quero agendar um horário.`;
+
+if (SITE.rascunho) document.body.classList.add("draft");
+
+function valor(p) {
+  if (p) return `R$ ${esc(p)}`;
+  return SITE.rascunho ? '<span class="mark">a confirmar</span>' : "Sob consulta";
+}
+function foto(f, g, label) {
+  return `<div class="ph" style="--g:${g}">${f ? `<img src="${esc(f)}" alt="${esc(label)}" loading="lazy">` : `<span>Foto provisória · ${esc(label)}</span>`}</div>`;
+}
+$("services").innerHTML = SERVICOS.map(s => `<article class="service">
+    ${foto(s.foto, s.g, s.nome)}
+    <h3>${esc(s.nome)}</h3>
+    <p class="why">${esc(s.frase)}</p>
+    <div class="row"><span class="price"><small>${s.preco && s.aPartir ? "A partir de" : "Valor"}</small><b>${valor(s.preco)}</b></span>
+      <a class="btn btn-wa" href="${waLink(msgServico(s.nome))}" target="_blank" rel="noopener">${WA_ICON}Quero saber mais</a>
+    </div></article>`).join("");
+
+const figura = p => `<figure><img src="${esc(p.foto)}" alt="${esc(p.alt)}" loading="lazy"><figcaption>${esc(p.legenda)}</figcaption></figure>`;
+$("espaco-fotos").innerHTML = ESPACO.map(figura).join("");
+$("produtos-fotos").innerHTML = PRODUTOS.map(figura).join("");
+const igPrincipal = SALAO.instagrams[0].arroba;
+$("gal").innerHTML = GALERIA.map(g => `<a href="${esc(g.link || igUrl(igPrincipal))}" target="_blank" rel="noopener"><img src="${esc(g.foto)}" alt="${esc(g.alt)}" loading="lazy"></a>`).join("");
+$("ig-cta").innerHTML = SALAO.instagrams.map((ig, i) => `<a class="btn btn-ghost" href="${igUrl(ig.arroba)}" target="_blank" rel="noopener">${esc(ig.arroba)}</a>`).join("");
+
+for (const id of ["salon-name", "footer-name"]) $(id).textContent = SALAO.nome;
+$("end-text").innerHTML = `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SALAO.enderecoMapa)}" target="_blank" rel="noopener">${esc(SALAO.endereco)}</a>`;
+$("hor-text").textContent = SALAO.horarios;
+$("wa-text").innerHTML = `<a href="${waLink(msgGeral)}" target="_blank" rel="noopener">${esc(SALAO.whatsappTexto)}</a>`;
+$("ig-text").innerHTML = SALAO.instagrams.map(ig => `<a href="${igUrl(ig.arroba)}" target="_blank" rel="noopener">${esc(ig.arroba)}</a>`).join("");
+$("cta-final").href = waLink(msgGeral);
+$("float-wa").href = waLink(msgGeral);
+$("float-wa").innerHTML = WA_ICON + "Agendar";
 </script>
+</body>
+</html>
