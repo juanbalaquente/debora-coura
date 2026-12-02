@@ -182,11 +182,24 @@ body:not(.draft) .ph span { display: none; }
 .marcas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .marcas img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; max-width: 100%; }
 .sec-intro { color: var(--muted); max-width: 46ch; }
+.tabela { display: grid; border-top: 1px solid var(--line); margin-bottom: 4px; }
+.tabela details { border-bottom: 1px solid var(--line); }
+.tabela summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 15px; font-family: var(--display); font-size: 21px; }
+.tabela summary::-webkit-details-marker { display: none; }
+.tabela summary small { font-family: var(--body); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.tabela summary::after { content: "+"; font-family: var(--body); color: var(--berry); font-size: 22px; line-height: 1; }
+.tabela details[open] summary::after { content: "–"; }
+.tabela summary small { margin-left: auto; }
+.tabela .menu { padding-bottom: 16px; }
+.tabela .menu li { padding-block: 10px; }
+.tabela .menu .n { font-size: 16px; font-weight: 500; }
+.tabela .menu .p { font-size: 17px; }
+.tabela .nota { color: var(--muted); font-size: 14px; padding-bottom: 14px; }
 .ig-cta { display: flex; gap: 10px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
-<div class="draft-bar"><div class="wrap">Rascunho: o que está em amarelo ainda vai ser trocado (valores, texto sobre você e fotos dos trabalhos).</div></div>
+<div class="draft-bar"><div class="wrap">Rascunho: o que está em amarelo ainda vai ser trocado (texto sobre você e fotos dos trabalhos).</div></div>
 <main>
 <div class="wrap">
   <header class="hero">
@@ -203,6 +216,16 @@ body:not(.draft) .ph span { display: none; }
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Serviços</p><h2>Escolha o seu momento</h2></div>
     <div class="services" id="services"></div>
+    <div class="menu-cta"><a class="btn btn-ghost" href="#precos">Ver tabela completa de preços</a></div>
+  </div>
+</section>
+
+<section id="precos">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Tabela de preços</p><h2>Todos os serviços</h2>
+      <p class="sec-intro">Nos serviços de cabelo, o valor muda com o comprimento (P, M, G ou GG). Por isso aparece "a partir de". Me chama no WhatsApp que eu passo o valor certinho pro seu cabelo.</p></div>
+    <div class="tabela" id="tabela"></div>
+    <div class="menu-cta"><a class="btn btn-main" id="cta-precos" target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp</a></div>
   </div>
 </section>
 
@@ -282,13 +305,70 @@ const SALAO = {
 };
 // preco: só o número, ex.: "120". Vazio = ainda falta (aparece em amarelo no rascunho; "Sob consulta" fora dele).
 // aPartir: true mostra "A partir de". foto: arquivo em fotos/ ("" = provisória).
-// PREÇOS: a Débora manda até 26/11. FOTOS: terapia já é do salão; as outras são do Instagram até chegarem as dos trabalhos.
+// PREÇOS: tabela da Débora atualizada em 01/09/2026 (veja TABELA abaixo). FOTOS: terapia já é do salão; as outras são do Instagram até chegarem as dos trabalhos.
 const SERVICOS = [
-  { nome: "Corte feminino", frase: "Do longo texturizado ao curto moderno, pensado pro seu rosto e pra sua rotina.", preco: "", aPartir: false, foto: "fotos/corte.jpg", g: "linear-gradient(160deg, #2e2a2c, #5d4b52 60%, #9c8590)" },
-  { nome: "Mechas e loiro", frase: "O loiro dos sonhos com tom, iluminação e dimensão, sem abrir mão da saúde do fio.", preco: "", aPartir: true, foto: "fotos/mechas.jpg", g: "linear-gradient(160deg, #6d4b2f, #c9a06c 60%, #f0dcb4)" },
-  { nome: "Coloração e efeito gloss", frase: "Cor renovada e brilho espelhado, com raiz camuflada e zero danos.", preco: "", aPartir: true, foto: "fotos/coloracao.jpg", g: "linear-gradient(160deg, #3b1f2b, #7a2f45 55%, #b8566b)" },
-  { nome: "Lisoterapia", frase: "Trata e alinha os fios, com mais movimento, leveza e brilho.", preco: "", aPartir: true, foto: "fotos/lisoterapia.jpg", g: "linear-gradient(160deg, #23343a, #4f7270 60%, #a7c3b8)" },
-  { nome: "Terapia capilar com ozônio", frase: "Cuida do couro cabeludo e devolve força e vitalidade aos fios.", preco: "", aPartir: false, foto: "fotos/terapia.jpg", g: "linear-gradient(160deg, #23343a, #4f7270 60%, #a7c3b8)" }
+  { nome: "Corte feminino", frase: "Do longo texturizado ao curto moderno, pensado pro seu rosto e pra sua rotina. Inclui nutrição e finalização.", preco: "180", aPartir: false, foto: "fotos/corte.jpg", g: "linear-gradient(160deg, #2e2a2c, #5d4b52 60%, #9c8590)" },
+  { nome: "Mechas e loiro", frase: "O loiro dos sonhos com tom, iluminação e dimensão, sem abrir mão da saúde do fio.", preco: "600", aPartir: true, foto: "fotos/mechas.jpg", g: "linear-gradient(160deg, #6d4b2f, #c9a06c 60%, #f0dcb4)" },
+  { nome: "Coloração e efeito gloss", frase: "Cor renovada e brilho espelhado, com raiz camuflada e zero danos.", preco: "70", aPartir: true, foto: "fotos/coloracao.jpg", g: "linear-gradient(160deg, #3b1f2b, #7a2f45 55%, #b8566b)" },
+  { nome: "Lisoterapia", frase: "Trata e alinha os fios, com mais movimento, leveza e brilho.", preco: "250", aPartir: true, foto: "fotos/lisoterapia.jpg", g: "linear-gradient(160deg, #23343a, #4f7270 60%, #a7c3b8)" },
+  { nome: "Terapia capilar com ozônio", frase: "Cuida do couro cabeludo e devolve força e vitalidade aos fios.", preco: "200", aPartir: true, foto: "fotos/terapia.jpg", g: "linear-gradient(160deg, #23343a, #4f7270 60%, #a7c3b8)" }
+];
+// Tabela completa (da Débora, atualizada em 01/09/2026). p: preço; ap: true = "a partir de" (varia com o tamanho P/M/G/GG); d: detalhe.
+const TABELA = [
+  { cat: "Cortes", itens: [
+    { n: "Corte", p: "180", d: "Inclui nutrição, 5 minutos no lavatório e finalização." },
+    { n: "Corte kids", p: "120", d: "Inclui finalização." } ] },
+  { cat: "Lavagem, escova e penteado", itens: [
+    { n: "Lavagem comum", p: "30" },
+    { n: "Lavagem premium", p: "50", d: "Com massagem de 5 minutos. Junto com escova: + R$ 20." },
+    { n: "Lavagem + secagem", p: "35", ap: true },
+    { n: "Escova", p: "55", ap: true },
+    { n: "Escova modelada", p: "65", ap: true },
+    { n: "Escova + prancha ou babyliss", p: "65", ap: true },
+    { n: "Prancha ou babyliss", p: "40", ap: true },
+    { n: "Penteado", p: "200", ap: true },
+    { n: "Fitagem", p: "65", ap: true, d: "Inclui lavagem especial." } ] },
+  { cat: "Terapia capilar", nota: "Não realizada em cabelo com mega hair.", itens: [
+    { n: "Sessão avulsa", p: "200", ap: true },
+    { n: "Pacote com 4 sessões", p: "650", ap: true } ] },
+  { cat: "Coloração", itens: [
+    { n: "Aplicação de tinta na raiz", p: "70", d: "Inclui lavagem especial." },
+    { n: "Aplicação premium na raiz", p: "100", d: "Inclui nutrição e secagem." },
+    { n: "Coloração de raiz (até 3 cm)", p: "180", ap: true },
+    { n: "Coloração total", p: "260", ap: true },
+    { n: "Efeito gloss", p: "150", ap: true, d: "Feito sempre no cabelo todo." },
+    { n: "Matização", p: "80", ap: true, d: "Inclui máscara no lavatório." } ] },
+  { cat: "Mechas e iluminação", itens: [
+    { n: "Morena, cobre ou cereja iluminado", p: "600", ap: true },
+    { n: "Mechas loiras", p: "700", ap: true },
+    { n: "Mechas kids minimalistas", p: "250", ap: true, d: "Contorno ou pontas. Inclui hidratação pós-procedimento e finalização." },
+    { n: "Teste de mechas", p: "80", d: "Válido por 7 dias." } ] },
+  { cat: "Lisoterapia", itens: [
+    { n: "Raiz (até 3 cm)", p: "250", ap: true, d: "Raiz até 5 cm: acréscimo de 20%." },
+    { n: "Cabelo todo", p: "350", ap: true } ] },
+  { cat: "Botox capilar", itens: [
+    { n: "Raiz (até 3 cm)", p: "180", ap: true },
+    { n: "Cabelo todo", p: "250", ap: true } ] },
+  { cat: "Maquiagem", itens: [
+    { n: "Make express", p: "130" },
+    { n: "Maquiagem social", p: "180" } ] },
+  { cat: "Unhas", itens: [
+    { n: "Manicure", p: "30" },
+    { n: "Pedicure", p: "30" },
+    { n: "Manicure + pedicure", p: "55" },
+    { n: "Manicure + pedicure masculino", p: "40" },
+    { n: "Spa dos pés", p: "", txt: "Cortesia" },
+    { n: "Peeling dos pés", p: "50" },
+    { n: "Cutilagem das mãos", p: "20" },
+    { n: "Cutilagem dos pés", p: "20" },
+    { n: "Esmaltação", p: "20" },
+    { n: "Kids: mão ou pé", p: "15" },
+    { n: "Kids: mão + pé", p: "25" },
+    { n: "Decoração", p: "5", ap: true } ] },
+  { cat: "Depilação", itens: [
+    { n: "Buço", p: "20" }, { n: "Nariz", p: "20" }, { n: "Orelha", p: "20" },
+    { n: "Axilas", p: "25" }, { n: "Braço", p: "40" }, { n: "Meia perna", p: "40" },
+    { n: "Perna toda", p: "60" }, { n: "Virilha", p: "60" }, { n: "Facial", p: "60" } ] }
 ];
 // Galeria (6 fotos). link: post ou perfil do Instagram.
 const GALERIA = [
@@ -345,6 +425,11 @@ $("services").innerHTML = SERVICOS.map(s => `<article class="service">
 const figura = p => `<figure><img src="${esc(p.foto)}" alt="${esc(p.alt)}" loading="lazy"><figcaption>${esc(p.legenda)}</figcaption></figure>`;
 $("espaco-fotos").innerHTML = ESPACO.map(figura).join("");
 $("produtos-fotos").innerHTML = PRODUTOS.map(figura).join("");
+const fmt = p => "R$ " + esc(p);
+$("tabela").innerHTML = TABELA.map((c, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(c.cat)}<small>${c.itens.length} ${c.itens.length === 1 ? "item" : "itens"}</small></summary>
+  <ul class="menu">${c.itens.map(s => `<li><span class="n">${esc(s.n)}</span><span class="p">${s.p ? (s.ap ? "<small>a partir de</small>" : "") + fmt(s.p) : esc(s.txt || "Sob consulta")}</span>${s.d ? `<span class="d">${esc(s.d)}</span>` : ""}</li>`).join("")}</ul>
+  ${c.nota ? `<p class="nota">${esc(c.nota)}</p>` : ""}</details>`).join("");
+$("cta-precos").href = waLink(`Oi, ${SALAO.dona}! Vi a tabela de preços no site e queria um orçamento pro meu cabelo.`);
 const igPrincipal = SALAO.instagrams[0].arroba;
 $("gal").innerHTML = GALERIA.map(g => `<a href="${esc(g.link || igUrl(igPrincipal))}" target="_blank" rel="noopener"><img src="${esc(g.foto)}" alt="${esc(g.alt)}" loading="lazy"></a>`).join("");
 $("ig-cta").innerHTML = SALAO.instagrams.map((ig, i) => `<a class="btn btn-ghost" href="${igUrl(ig.arroba)}" target="_blank" rel="noopener">${esc(ig.arroba)}</a>`).join("");
